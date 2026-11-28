@@ -1,21 +1,22 @@
-# CART3R Sniper PRO — Multi-asset starter
+# CART3R SNIPER PRO API
 
-Includes a responsive dashboard for Forex, XAUUSD (Gold), and BTCUSD; TradingView embedded charts; M1/M5/M15 selector; ICT-style checklist for liquidity sweep, FVG, Order Block, and BOS/CHoCH; demo signal preview; risk calculator; and Telegram integration placeholder.
+## Render setup
+Create a Web Service from `Komkheth/AI-SIGNAL` after uploading this `backend` folder.
+- Root Directory: `backend`
+- Runtime: Node
+- Build Command: `npm install`
+- Start Command: `npm start`
 
-## Run
-Open `index.html` in a modern browser with internet access.
+Add environment variables from `.env.example` in Render. Do not commit real keys or paste them into chat.
 
-## Publish with GitHub Pages
-1. Upload `index.html` to the root of a GitHub repository.
-2. Open Settings → Pages.
-3. Select Deploy from a branch, choose `main` and `/ (root)`, then Save.
+## Endpoints
+- `GET /` — service status
+- `GET /health` — health and integration flags
+- `GET /api/config` — frontend feature flags
+- `GET /api/signals` — deliberately empty until a real candle-data strategy is implemented
+- `GET /api/news` — Finnhub headlines when `FINNHUB_API_KEY` is configured
+- `POST /api/assistant/chat` — OpenAI Responses API when `OPENAI_API_KEY` is configured
+- `POST /api/webhook/signal` — authenticated Telegram forwarding; requires `x-webhook-secret`
 
-## Live signals and Telegram
-This is a front-end starter. The demo signal button shows fictional sample values and does not analyze live candles. A real signal engine requires:
-- A reliable market-data API for Forex, Gold and BTCUSD OHLC candles.
-- Backend strategy logic for liquidity sweeps, displacement/BOS/CHoCH, FVG and Order Block retests.
-- Multi-timeframe confirmation, spread/session filters, invalidation, and risk controls.
-- A secure backend API for the website to read signals.
-- A Telegram bot integrated server-side. Do not expose bot tokens or broker/exchange credentials in `index.html`.
-
-Backtest and paper-trade thoroughly. This site does not execute trades or provide guaranteed signals.
+## Important
+This starter does not calculate live ICT signals, place trades, or execute broker orders. It deliberately does not invent tradable signals. A validated candle-data strategy engine still needs to be built and tested.
